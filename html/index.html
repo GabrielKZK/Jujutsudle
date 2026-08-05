@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jujutsudle — Adivinhe o feiticeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body>
+
+<div class="margin-mark" aria-hidden="true">呪術高等専門学校 東京校 · 記録課</div>
+
+<main class="sheet">
+
+  <header class="masthead">
+    <div class="crest" aria-hidden="true">呪</div>
+    <div class="masthead-text">
+      <h1>Ficha de Identificação</h1>
+      <p>Escola Técnica Superior de Jujutsu · Setor de Registros</p>
+    </div>
+    <div class="masthead-meta">
+      <span id="doc-number">JJK—000</span>
+      <span id="doc-date">—</span>
+    </div>
+  </header>
+
+  <nav class="modes" aria-label="Modos de jogo">
+    <button type="button" class="mode-btn is-active" data-mode="classico" aria-pressed="true">
+      <span class="mode-kanji" aria-hidden="true">籍</span>
+      <span class="mode-name">Clássico</span>
+      <span class="mode-sub">Adivinhe pela ficha</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="jutsu" aria-pressed="false">
+      <span class="mode-kanji" aria-hidden="true">術</span>
+      <span class="mode-name">Jutsu</span>
+      <span class="mode-sub">Adivinhe pela técnica</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="falas" aria-pressed="false">
+      <span class="mode-kanji" aria-hidden="true">言</span>
+      <span class="mode-name">Falas</span>
+      <span class="mode-sub">Adivinhe pela frase</span>
+    </button>
+    <button type="button" class="mode-btn" data-mode="olho" aria-pressed="false">
+      <span class="mode-kanji" aria-hidden="true">眼</span>
+      <span class="mode-name">Olho</span>
+      <span class="mode-sub">Adivinhe pelo olhar</span>
+    </button>
+  </nav>
+
+  <!-- ============ PAINEL: CLÁSSICO ============ -->
+  <div class="panel is-active" data-panel="classico">
+    <section class="prompt">
+      <h2 class="field-label">Alvo do registro</h2>
+      <p class="prompt-lead">Um feiticeiro do arquivo foi lacrado. Registre nomes: cada tentativa devolve os campos da ficha comparados com os do alvo.</p>
+      <ul class="legend">
+        <li><span class="chip chip-hit" aria-hidden="true"></span> Campo idêntico</li>
+        <li><span class="chip chip-near" aria-hidden="true"></span> Coincide em parte</li>
+        <li><span class="chip chip-miss" aria-hidden="true"></span> Campo divergente</li>
+        <li><span class="chip chip-arrow" aria-hidden="true">↑</span> Estreia mais tarde na obra</li>
+      </ul>
+    </section>
+    <section class="guessing">
+      <div class="combo"></div>
+      <p class="notice" role="status" aria-live="polite"></p>
+    </section>
+    <section class="grid-block" hidden>
+      <div class="grid-scroll">
+        <div class="grid-head" aria-hidden="true">
+          <span>Feiticeiro</span><span>Gênero</span><span>Afiliação</span><span>Grau</span><span>Natureza</span><span>Ano</span><span>Estreia</span>
+        </div>
+        <div class="grid-rows"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ PAINEL: JUTSU ============ -->
+  <div class="panel" data-panel="jutsu">
+    <section class="prompt">
+      <h2 class="field-label">Técnica amaldiçoada registrada</h2>
+      <p class="jutsu-name js-jutsu">—</p>
+      <p class="prompt-lead">Quem é o portador desta técnica?</p>
+    </section>
+    <section class="guessing">
+      <div class="combo"></div>
+      <p class="notice" role="status" aria-live="polite"></p>
+    </section>
+    <section class="scoring"></section>
+    <section class="log-block" hidden><h2 class="field-label">Tentativas</h2><ol class="log"></ol></section>
+  </div>
+
+  <!-- ============ PAINEL: FALAS ============ -->
+  <div class="panel" data-panel="falas">
+    <section class="prompt">
+      <h2 class="field-label">Locutor</h2>
+      <div class="speaker">
+        <span class="redaction js-redaction" data-state="hidden">
+          <span class="redaction-bar" aria-hidden="true"></span>
+          <span class="speaker-name js-speaker">não identificado</span>
+        </span>
+        <span class="seal js-seal" data-state="off" aria-hidden="true">
+          <span class="seal-top">認定</span>
+          <span class="seal-main">IDENTI<br>FICADO</span>
+        </span>
+      </div>
+      <blockquote class="quote js-quote">—</blockquote>
+    </section>
+    <section class="guessing">
+      <div class="combo"></div>
+      <p class="notice" role="status" aria-live="polite"></p>
+    </section>
+    <section class="scoring"></section>
+    <section class="log-block" hidden><h2 class="field-label">Tentativas</h2><ol class="log"></ol></section>
+  </div>
+
+  <!-- ============ PAINEL: OLHO ============ -->
+  <div class="panel" data-panel="olho">
+    <section class="prompt">
+      <h2 class="field-label">Registro ocular · foco degradado</h2>
+      <div class="eye-frame js-eye"></div>
+      <p class="prompt-lead">A imagem foi arquivada fora de foco. Cada tentativa errada recupera um pouco de nitidez.</p>
+    </section>
+    <section class="guessing">
+      <div class="combo"></div>
+      <p class="notice" role="status" aria-live="polite"></p>
+    </section>
+    <section class="scoring"></section>
+    <section class="log-block" hidden><h2 class="field-label">Tentativas</h2><ol class="log"></ol></section>
+  </div>
+
+  <footer class="colophon">
+    <p>Um registro novo por dia, igual para todo mundo. Fã-projeto sem vínculo com os detentores dos direitos de Jujutsu Kaisen: técnicas e dados de ficha são informação factual da obra, e as falas foram escritas para este jogo.</p>
+  </footer>
+
+  <script src="../js/script.js"></script>
+
+</main>
+</body>
+</html>
